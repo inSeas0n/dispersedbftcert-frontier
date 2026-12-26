@@ -1,4 +1,5 @@
 # DispersedBftCert — Pure-Init Lean 4.37.0 Verification of DispersedBFT Primary-Backup Consensus (`arXiv:2611.24833`)
+> DOI: 10.5281/zenodo.25647730
 > Formal 5-pillar proofs (P1-P5), 8 BugCert disproofs (B01-B08), stdlib-only Python exact-rational/outward-interval engine, 4-class red-team suite (RT1-RT4), and strictly read-only Channel-1 Connectome BFT audit for Kansal, Sana & Hellings (McMaster University, arXiv:2611.24833), consuming verbatim ConstellationCore v1.8.0 (Consensus, Protocol, RatQ, LinAlg, CertComb, WireJson, PairwiseWitness, BugCert; 53 refs, 0 duplicates).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; unaffiliated with authors/McMaster/Google/DeepMind/Alphabet/Springer Nature.
 > Version: v1.0.0 | Canon: ConstellationCore v1.8.0 (DOI 10.5281/zenodo.25642332)
