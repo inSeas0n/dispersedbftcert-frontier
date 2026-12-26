@@ -1,0 +1,47 @@
+{
+  "schema_version": "dispersedbftcert.parity_receipt.v1",
+  "paper_arxiv": "2611.24833",
+  "status": "PASS",
+  "golden_vectors_sha256": "edec5f72929ae77f8855f37dcb79c3d5005915796759481c3a569a24ea4d3036",
+  "total_vectors": 128,
+  "passed_vectors": 128,
+  "scalar_comparisons": 816,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "families": {
+    "ida_dispersal_bandwidth": {
+      "total": 16,
+      "passed": 16
+    },
+    "rs_parity_rotation": {
+      "total": 16,
+      "passed": 16
+    },
+    "bft_quorum_intersection": {
+      "total": 16,
+      "passed": 16
+    },
+    "normal_case_commit_inv": {
+      "total": 16,
+      "passed": 16
+    },
+    "checkpoint_dark_recovery": {
+      "total": 16,
+      "passed": 16
+    },
+    "view_change_requirements": {
+      "total": 16,
+      "passed": 16
+    },
+    "compositional_tcb_and_bugs": {
+      "total": 16,
+      "passed": 16
+    },
+    "outward_interval_gate": {
+      "total": 16,
+      "passed": 16
+    }
+  },
+  "failures": []
+}

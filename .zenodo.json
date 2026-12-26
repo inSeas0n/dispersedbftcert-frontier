@@ -1,0 +1,44 @@
+{
+  "title": "DispersedBftCert: Pure-Init Lean 4.37.0 Verification of DispersedBFT Primary-Backup Consensus (arXiv:2611.24833)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) formal verification and stdlib-only Python exact-rational / outward-interval reference engine grounded in Nancy Kansal, Celine Sana, and Jelle Hellings (McMaster University, <code>arXiv:2611.24833</code>), <em>DispersedBFT: Bottleneck-Free Primary-Backup Consensus using Dispersed Replication</em> (2026-11-18). Consuming verbatim vendored <code>ConstellationCore v1.8.0</code> (DOI <code>10.5281/zenodo.25642332</code>; 8/13 pillars: <code>Consensus</code>, <code>Protocol</code>, <code>RatQ</code>, <code>LinAlg</code>, <code>CertComb</code>, <code>WireJson</code>, <code>PairwiseWitness</code>, <code>BugCert</code>; 53 canon refs, 0 duplicates, <code>PIN_VERIFIED</code>), <code>DispersedBftCert</code> certifies all five pillars (<code>P1</code>–<code>P5</code>): optimal <code>(n-1 : n-f-1)</code> IDA ceiling dispersal bound (<code>&lt;= (3/2) * ||mu||</code> iff <code>n &gt; 3f</code>), primary egress reduction vs PBFT (Example 1), Remark 1 round-robin Reed-Solomon parity rotation bijection, and fail-closed outward interval gate; Byzantine quorum intersection (<code>&gt;= n - 3f &gt;= 1</code>), Theorem 2 (<code>DBFT-ds</code> &amp; <code>DBFT-mp</code> proposal consistency), Theorem 3 (<code>thm:nc_good</code>), and Theorem 4 (<code>thm:commit_inv</code>); Example 2 undetectable dark-replica partition and Theorem 5 (<code>thm:outofdark</code>) <code>f + 1</code> <code>CheckPoint</code> recovery; <code>Protocol.TransSys</code> failure amplification/synchronization, Definition 2 state summaries, Requirements 1–4, Corollaries 1–2, and inductive Theorem 7 preserving Invariant 6 across arbitrary views via <code>EpochMono</code>; and Theorems 8–9 consensus safety, Anti-Goodhart Dual-TCB dominance, and 8/8 <code>BugCert</code> disproofs (<code>B01</code>–<code>B08</code>).</p><p>Across 26 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (25 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 86/86 Lake jobs), the campaign establishes <strong>125</strong> audited project-owned public theorems (<strong>76</strong> zero-axiom <code>[]</code>, <strong>49</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>), <strong>48</strong> anonymous headline restatements with <strong>48</strong> <code>#guard_msgs</code> axiom pins (<code>18 []</code>, <code>30 [propext]</code>) in <code>lean/Challenge.lean</code>, <strong>8/8</strong> <code>BugCert</code> disproofs (<code>B01</code>–<code>B08</code>), <strong>8/8</strong> lowercase failing negative controls under <code>lean/neg/</code>, and <strong>128/128</strong> Lean-emitted balanced golden vectors verified bit-for-bit against <code>python/dispersedbft_engine.py</code> (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>), alongside <strong>4/4</strong> red-team classes (<code>RT1</code>–<code>RT4</code>) and a strictly read-only Channel-1 Connectome audit (27.95x primary egress reduction vs PBFT at <code>n = 43</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 specifications at <strong>1.0430%</strong> (55 / 5,273 project-owned code LOC, excluding 5,169 LOC vendored canon; 5-strata repo total 10,442 LOC, full-repo ratio 0.5267%, 0-LOC delta vs. <code>rc trust-audit boundary</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, negative controls, BugCert disproofs, golden-vector parity checks, and independent kernel audits were machine-verified. Not affiliated with, endorsed by, or sponsored by Nancy Kansal, Celine Sana, Jelle Hellings, McMaster University, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "Byzantine fault tolerance",
+    "DispersedBFT",
+    "information dispersal",
+    "Reed-Solomon codes",
+    "primary-backup consensus",
+    "view-change recovery",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25642332",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.24833",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

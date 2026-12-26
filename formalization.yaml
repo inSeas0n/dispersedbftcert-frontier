@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "DispersedBftCert: Pure-Init Lean 4.37.0 Verification of DispersedBFT Primary-Backup Consensus (arXiv:2611.24833)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) formal verification
+    and stdlib-only Python exact-rational / outward-interval reference engine for Nancy Kansal,
+    Celine Sana, and Jelle Hellings (McMaster University, 2026-11-18), "DispersedBFT:
+    Bottleneck-Free Primary-Backup Consensus using Dispersed Replication" (arXiv:2611.24833).
+    Consumes verbatim vendored `ConstellationCore v1.8.0` (DOI 10.5281/zenodo.25642332; 8/13
+    pillars: `Consensus`, `Protocol`, `RatQ`, `LinAlg`, `CertComb`, `WireJson`,
+    `PairwiseWitness`, `BugCert`; 53 canon references, 0 duplicate candidates, `PIN_VERIFIED`)
+    to formalize all five pillars: P1 optimal `(n-1 : n-f-1)` IDA ceiling dispersal bound
+    (`<= (3/2) * ||mu||` + exact ceiling remainder bound for `n > 3f`), primary egress
+    elimination ratio vs PBFT (`Example 1`), Remark 1 round-robin Reed-Solomon parity rotation
+    bijection & window fairness (`W5`), and fail-closed outward interval gate (`W8`); P2
+    Byzantine quorum intersection (`>= n - 3f >= 1` bridging `ConstellationCore.Consensus`),
+    `Theorem 2` (`thm:pc`: unique reconstructed request & Merkle root for `DBFT-ds` and
+    `DBFT-mp`), `Theorem 3` (`thm:nc_good`, `Invariant 1`), and `Theorem 4` (`thm:commit_inv`:
+    3-part commit invariant) (`W1-W2`); P3 `Example 2` undetectable dark-replica partition
+    (`|G| <= f`) and `Theorem 5` (`thm:outofdark`: `f + 1` identical `CheckPoint` messages
+    guarantee `>= 1` honest recovery witness) (`W3-W4`); P4 `ConstellationCore.Protocol.TransSys`
+    view-change state machine, failure amplification (`f + 1`) & synchronization (`n - f`),
+    `Definition 2` state summaries, Requirements 1-4 (`req:payload`, `req:corr`, `req:noover`,
+    `req:recon`), `Corollaries 1-2`, and inductive `Theorem 7` (`thm:inv_commit`) preserving
+    `Invariant 6` across arbitrary view chains `v <= v'` via `inv_holds_all_reachable` and
+    `EpochMono` (`W6-W7`); and P5 `Theorem 8` (`thm:consistency` + `Consensus.log_matching_prefix`),
+    `Theorem 9` (`Definition 1` consensus capstone), Anti-Goodhart Dual-TCB dominance, `W1-W8`
+    `PairwiseWitness` separation, and 8/8 executable `BugCert` disproofs (`B01-B08`). Across 26
+    positive Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`, 25 project-owned + 1
+    verbatim vendored `ConstellationCoreSingle.lean`, 86/86 Lake jobs), proves 125 audited
+    project-owned public theorems (76 zero-axiom `[]`, 49 `[propext]`, 0 `Classical.choice`,
+    0 `Quot.sound`), restates 48 anonymous headline examples with 48 `#guard_msgs` axiom pins
+    (`18 []`, `30 [propext]`) in `lean/Challenge.lean`, refutes 8/8 lowercase failing negative
+    controls (`lean/neg/neg_01..08_*.lean`), verifies 128/128 Lean-emitted balanced golden
+    vectors bit-for-bit against `python/dispersedbft_engine.py` (`agreement_rate = 1.0`,
+    `pearson_r = 1.0`, `max_abs_drift = 0.0`), passes 4/4 red-team classes (`RT1-RT4`), runs a
+    strictly read-only Channel-1 Connectome audit (`?mode=ro`, 0 external writes, 0 B GPU), and
+    enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 1.0430% (55 / 5,273 project-owned LOC
+    excluding 5,169 LOC vendored canon; 10,442 full-repo LOC, full-repo ratio 0.5267%, 0-LOC
+    delta vs. `rc trust-audit boundary`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.DC"
+    - "cs.DB"
+    - "cs.LO"
+    - "cs.CR"
+  msc2020:
+    - "68M14"
+    - "68W15"
+    - "68V15"
+    - "94B05"
+
+sources:
+  - title: "DispersedBFT: Bottleneck-Free Primary-Backup Consensus using Dispersed Replication"
+    authors:
+      - "Nancy Kansal"
+      - "Celine Sana"
+      - "Jelle Hellings"
+    id: "https://arxiv.org/abs/2611.24833"
+    type: "preprint"
+    location: "Definitions 1-2, Examples 1-2, Remark 1, Invariants 1 & 6, Corollaries 1-2, Requirements 1-4, and Theorems 2-9"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "none"
+    note: "Primary theoretical reference formalized in Pure-Init Lean 4.37.0 (125 audited project-owned public theorems across P1-P5, 8 BugCert disproofs B01-B08, and sharpness witnesses W1-W8) and verified 1:1 against 128 balanced golden vectors."
+  - title: "ConstellationCore v1.8.0: Shared Pure-Init Lean 4 Verification Canon (13 Pillars)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25642332"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (285,720 B, 5,169 stripped code LOC / 6,392 raw lines, commit c7649d4a74aa5957b36f86ef0da3687dc8571024, SHA-256 6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25642332"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.8.0 across 8/13 pillars (Consensus, Protocol, RatQ, LinAlg,
+      CertComb, WireJson, PairwiseWitness, BugCert; 53 canon references, 0 duplicate candidates)
+      for transition-system safety, epoch monotonicity, quorum counting, log-matching prefix
+      induction, exact rational arithmetic, finite sums, compositional checkers, LF-safe JSON
+      serialization, pairwise witness separation, and BugCert disproofs.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json multi-kernel replay convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        8/8 `BugCert` disproofs (`B01-B08`), 8/8 lowercase failing negative controls
+        (`lean/neg/neg_01..08_*.lean`), Lean-to-Python exact golden-vector parity (128 balanced
+        vectors across 8 families), stdlib-only Python exact rational + `math.nextafter` outward
+        IEEE-754 interval engine (`python/dispersedbft_engine.py`), 4-class red-team suite
+        (`RT1-RT4`), strictly read-only Channel-1 Connectome audit, 8/8 Anti-Goodhart Dual-TCB
+        self-tests, and multi-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Python 3 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, negative controls, BugCert disproofs, golden-vector parity
+    checks, and independent kernel replays were machine-verified. Independent personal research by
+    Jordan D. Endres; not affiliated with, endorsed by, or sponsored by Nancy Kansal, Celine Sana,
+    Jelle Hellings, McMaster University, Google LLC, Google DeepMind, Alphabet Inc., or Springer
+    Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 26 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 25
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 86/86 Lake jobs,
+    0 `sorry`, 0 Mathlib), 8 lowercase failing negative controls (`lean/neg/neg_01..08_*.lean`),
+    128 Lean-emitted balanced golden vectors (`agreement_rate = 1.0`, `pearson_r = 1.0`,
+    `max_abs_drift = 0.0`), stdlib-only Python `python/{dispersedbft_engine,verify_parity,redteam_suite}.py`,
+    read-only `scripts/channel1_connectome_bft_audit.py`, and 12 pytest unit/red-team/governance
+    tests. `lean/VerifyAxioms.lean` audits all 125 project-owned public theorems (76 `[]`, 49
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`). `lean/Challenge.lean` restates 48
+    anonymous headline examples and axiom-pins 48 headline theorems (18 `[]`, 30 `[propext]`,
+    0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "DispersedBftCert.Proofs.ida_three_halves_iff_bft"
+      file: "lean/DispersedBftCert/Proofs/DispersalAndBandwidth.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.ida_ceiling_dispersal_bound"
+      file: "lean/DispersedBftCert/Proofs/DispersalAndBandwidth.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.ida_divisible_exact_three_halves_and_pbft_ratio"
+      file: "lean/DispersedBftCert/Proofs/DispersalAndBandwidth.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.p1_ida_dispersal_bandwidth_spec"
+      file: "lean/DispersedBftCert/Proofs/DispersalAndBandwidth.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.rem1_rs_rotate_bijection"
+      file: "lean/DispersedBftCert/Proofs/DispersalAndBandwidth.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.rem1_rs_every_backup_hits_parity"
+      file: "lean/DispersedBftCert/Proofs/DispersalAndBandwidth.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Core.dbftOutwardLeGate_sound"
+      file: "lean/DispersedBftCert/Core.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.p2_bft_quorum_intersection_spec"
+      file: "lean/DispersedBftCert/Proofs/NormalCaseConsensus.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.p2_consensus_election_safety_bridge"
+      file: "lean/DispersedBftCert/Proofs/NormalCaseConsensus.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm2_proposal_consistency"
+      file: "lean/DispersedBftCert/Proofs/NormalCaseConsensus.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm3_normal_case_good_primary"
+      file: "lean/DispersedBftCert/Proofs/NormalCaseConsensus.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm4_commit_invariant"
+      file: "lean/DispersedBftCert/Proofs/NormalCaseConsensus.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.ex2_undetectable_dark_replicas"
+      file: "lean/DispersedBftCert/Proofs/CheckpointRecovery.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm5_checkpoint_recovery_honest_witness"
+      file: "lean/DispersedBftCert/Proofs/CheckpointRecovery.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.p3_checkpoint_recovery_spec"
+      file: "lean/DispersedBftCert/Proofs/CheckpointRecovery.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.vc_failure_sync_amplifies_all"
+      file: "lean/DispersedBftCert/Proofs/ViewChangeRecovery.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.cor1_vc_inv_quorum_witness"
+      file: "lean/DispersedBftCert/Proofs/ViewChangeRecovery.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.cor2_vc_newview_preserves_executed"
+      file: "lean/DispersedBftCert/Proofs/ViewChangeRecovery.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm7_inv_commit_preserved"
+      file: "lean/DispersedBftCert/Proofs/ViewChangeRecovery.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm7_executed_persists_across_views"
+      file: "lean/DispersedBftCert/Proofs/ViewChangeRecovery.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm8_consistency_all_views"
+      file: "lean/DispersedBftCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm8_ledger_prefix_consistency"
+      file: "lean/DispersedBftCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.thm9_dispersedbft_consensus"
+      file: "lean/DispersedBftCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.db10_dual_tcb_dominance"
+      file: "lean/DispersedBftCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.Proofs.pairwise_w1_to_w8_strictly_distinct"
+      file: "lean/DispersedBftCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.BugInjection.db_all_eight_bug_slots_verified"
+      file: "lean/DispersedBftCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.BugInjection.db_all_eight_bugs_disproved"
+      file: "lean/DispersedBftCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "DispersedBftCert.dispersedbftcert_frontier_complete_pack"
+      file: "lean/DispersedBftCert.lean"
+      sorry_count: 0

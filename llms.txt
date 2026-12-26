@@ -1,0 +1,18 @@
+# DispersedBftCert — Pure-Init Lean 4.37.0 Verification of DispersedBFT Primary-Backup Consensus (`arXiv:2611.24833`)
+> Formal 5-pillar proofs (P1-P5), 8 BugCert disproofs (B01-B08), stdlib-only Python exact-rational/outward-interval engine, 4-class red-team suite (RT1-RT4), and strictly read-only Channel-1 Connectome BFT audit for Kansal, Sana & Hellings (McMaster University, arXiv:2611.24833), consuming verbatim ConstellationCore v1.8.0 (Consensus, Protocol, RatQ, LinAlg, CertComb, WireJson, PairwiseWitness, BugCert; 53 refs, 0 duplicates).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; unaffiliated with authors/McMaster/Google/DeepMind/Alphabet/Springer Nature.
+> Version: v1.0.0 | Canon: ConstellationCore v1.8.0 (DOI 10.5281/zenodo.25642332)
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 26 positive modules (25 project + 1 vendored `ConstellationCoreSingle.lean` v1.8.0, 86/86 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 125 project public (76 `[]`, 49 `[propext]`, 0 Classical.choice, 0 Quot.sound); 0 orphaned Tier-1 specs
+- Palomar `lean/Challenge.lean`: 48 anonymous `example`s, 48 `#guard_msgs` pins (18 `[]`, 30 `[propext]`); `comparator.json` locked across 29 files
+- Golden parity: 128/128 balanced vectors across 8 families (816 exact scalar checks, `agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`)
+- Anti-Goodhart Dual TCB (36 files, 0-LOC delta vs `rc`): Tier-1 55 LOC (`1.0430% <= 5.00%` of 5,273 project LOC) + Tier-2 700 + Proofs 2,501 + Host 2,017 = 5,273; + 5,169 vendor = 10,442 (`0.5267%`)
+- Controls: 8/8 `BugCert` disproofs (`B01-B08`); 8/8 `lean/neg/neg_01..08_*.lean` kernel refutations (`rc = 1`); 8/8 `trust_audit` self-tests; 4/4 `RT1-RT4` (1,400 quorum + 420 dark + 500 VC trials); 12/12 pytest; 0 `ruff`/`ty`; `rc reuse-audit` `PIN_VERIFIED`
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/DispersedBftCert/Spec/SecuritySpec.lean`: 48 Palomar pins & 55-LOC Tier-1 spec
+- `lean/DispersedBftCert/Proofs/{DispersalAndBandwidth,NormalCaseConsensus,CheckpointRecovery,ViewChangeRecovery,CompositionalSafety}.lean`: P1-P5 proofs
+- `lean/DispersedBftCert/BugInjection/{B01..B08,All}.lean`, `python/{dispersedbft_engine,verify_parity,redteam_suite}.py`
+- `scripts/{channel1_connectome_bft_audit,trust_audit,verify_all}.py`, `docs/{REPORT,TRUSTED_BASE}.md`, `comparator.json`, `formalization.yaml`

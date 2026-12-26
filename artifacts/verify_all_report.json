@@ -1,0 +1,158 @@
+{
+  "schema_version": "dispersedbftcert.verify_all.v1",
+  "paper_arxiv": "2611.24833",
+  "ok": true,
+  "strict": true,
+  "vendor_pin": {
+    "ok": true,
+    "version": "1.8.0",
+    "sha256": "6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9",
+    "bytes": 285720
+  },
+  "lean_verification": {
+    "ok": true,
+    "lake_build_ok": true,
+    "verify_axioms_rc": 0,
+    "challenge_rc": 0,
+    "verify_axioms_pins": 125,
+    "challenge_pins": 48,
+    "namespace_axiom_splits": {
+      "DispersedBftCert": [
+        2,
+        0
+      ],
+      "DispersedBftCert.BugInjection": [
+        3,
+        0
+      ],
+      "DispersedBftCert.BugInjection.B01": [
+        5,
+        0
+      ],
+      "DispersedBftCert.BugInjection.B02": [
+        5,
+        0
+      ],
+      "DispersedBftCert.BugInjection.B03": [
+        5,
+        0
+      ],
+      "DispersedBftCert.BugInjection.B04": [
+        5,
+        0
+      ],
+      "DispersedBftCert.BugInjection.B05": [
+        5,
+        0
+      ],
+      "DispersedBftCert.BugInjection.B06": [
+        5,
+        0
+      ],
+      "DispersedBftCert.BugInjection.B07": [
+        5,
+        0
+      ],
+      "DispersedBftCert.BugInjection.B08": [
+        5,
+        0
+      ],
+      "DispersedBftCert.Core": [
+        9,
+        17
+      ],
+      "DispersedBftCert.Proofs": [
+        22,
+        32
+      ]
+    },
+    "disallowed_axioms": []
+  },
+  "golden_vectors_parity": {
+    "ok": true,
+    "emitted_sha256": "edec5f72929ae77f8855f37dcb79c3d5005915796759481c3a569a24ea4d3036",
+    "disk_sha256": "edec5f72929ae77f8855f37dcb79c3d5005915796759481c3a569a24ea4d3036",
+    "total_vectors": 128,
+    "passed_vectors": 128,
+    "scalar_comparisons": 816,
+    "agreement_rate": 1.0,
+    "pearson_r": 1.0,
+    "max_abs_drift": 0.0
+  },
+  "negative_controls": {
+    "ok": true,
+    "total": 8,
+    "passed": 8,
+    "results": [
+      {
+        "file": "neg_01_b01_n3f_claimed_honest_intersection.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_02_b02_subquorum_claimed_commit_inv.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_03_b03_f_informs_claimed_honest_witness.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_04_b04_f_checkpoints_claimed_safe.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_05_b05_unrotated_rs_claimed_fair.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_06_b06_uncorroborated_vc_claimed_valid.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_07_b07_stale_view_choice_claimed_inv6.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_08_b08_float_mirage_claimed_certified_valid.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      }
+    ]
+  },
+  "dual_tcb": {
+    "ok": true,
+    "disk_receipt_parity_ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_spec_loc": 55,
+    "project_owned_loc": 5273,
+    "tier1_percent": 1.043,
+    "vendored_canon_loc": 5169,
+    "full_repo_loc": 10442,
+    "self_test_passed": 8,
+    "self_test_total": 8
+  },
+  "comparator": {
+    "ok": true,
+    "comparator_hash": "5e712c8d054b435bc6f2aa5492a0dc4bd839b318c5e7b6f4be63c185619e7826",
+    "theorem_count": 48
+  },
+  "redteam_suite": {
+    "ok": true
+  },
+  "channel1_audit": {
+    "ok": true
+  },
+  "hygiene": {
+    "ok": true,
+    "root_lean_toolchain_absent": true,
+    "crlf_files": [],
+    "leaks": []
+  }
+}

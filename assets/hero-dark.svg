@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="DispersedBftCert v1.0.0: Pure-Init Lean 4.37.0 Verification of DispersedBFT Primary-Backup Consensus for arXiv:2611.24833">
+  <defs>
+    <linearGradient id="db-d-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4C8DF6"/>
+      <stop offset="33%" stop-color="#F28B82"/>
+      <stop offset="66%" stop-color="#FDD663"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="db-d-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <clipPath id="db-d-clip">
+      <rect x="2" y="2" width="896" height="316" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#db-d-clip)">
+    <rect x="2" y="2" width="896" height="316" rx="18" fill="url(#db-d-bg)" stroke="#334155" stroke-width="1.5"/>
+    <rect x="2" y="2" width="896" height="5" fill="url(#db-d-top)"/>
+    <text x="32" y="47" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="29" font-weight="700" fill="#F8FAFC">DispersedBftCert</text>
+    <rect x="296" y="24" width="70" height="26" rx="13" fill="#1E3A5F" stroke="#3B82F6" stroke-width="1"/>
+    <text x="331" y="42" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#93C5FD">v1.0.0</text>
+    <rect x="374" y="24" width="164" height="26" rx="13" fill="#2E1065" stroke="#8B5CF6" stroke-width="1"/>
+    <text x="456" y="42" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#DDD6FE">arXiv:2611.24833</text>
+    <rect x="546" y="24" width="144" height="26" rx="13" fill="#451A03" stroke="#F59E0B" stroke-width="1"/>
+    <text x="618" y="42" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#FDE68A">P1-P5 · RT1-RT4</text>
+    <rect x="698" y="24" width="170" height="26" rx="13" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+    <text x="783" y="42" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#A7F3D0">Pure-Init · 0 B GPU</text>
+    <text x="32" y="75" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14.2" font-weight="500" fill="#CBD5E1">Bottleneck-Free Primary-Backup BFT Consensus using Dispersed Replication · ConstellationCore v1.8.0 (8/13 Pillars)</text>
+
+    <g transform="translate(32,94)">
+      <rect width="408" height="96" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#60A5FA">PURE-INIT LEAN 4.37.0 TOWER</text>
+      <text x="18" y="58" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">125 Thms · 48 Palomar Pins</text>
+      <text x="18" y="81" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#94A3B8">76 [] + 49 [propext] · 8 BugCerts · 8/8 neg fail</text>
+    </g>
+
+    <g transform="translate(460,94)">
+      <rect width="408" height="96" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#34D399">EXACT GOLDEN-VECTOR PARITY</text>
+      <text x="18" y="58" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">128 / 128 Vectors (r = 1.0)</text>
+      <text x="18" y="81" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#94A3B8">816 exact checks · 0.0 drift · Outward gate</text>
+    </g>
+
+    <g transform="translate(32,204)">
+      <rect width="408" height="96" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#C4B5FD">IDA DISPERSAL · RED-TEAM · CHANNEL-1</text>
+      <text x="18" y="58" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">27.95× Egress Cut (n = 43)</text>
+      <text x="18" y="81" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#94A3B8">1,400 quorum + 500 VC trials · 100% Merkle auth</text>
+    </g>
+
+    <g transform="translate(460,204)">
+      <rect width="408" height="96" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#FCA5A5">ANTI-GOODHART DUAL TCB</text>
+      <text x="18" y="58" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">1.0430% Tier-1 (55 / 5,273)</text>
+      <text x="18" y="81" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#94A3B8">Vendor 5,169 LOC excluded · 0-LOC delta vs rc</text>
+    </g>
+  </g>
+</svg>

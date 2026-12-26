@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use DispersedBftCert or its Pure-Init Lean 4.37.0 DispersedBFT information dispersal, Byzantine quorum, checkpoint recovery, and view-change proofs and reference engine, please cite it as below."
+type: software
+title: "DispersedBftCert: Pure-Init Lean 4.37.0 Verification of DispersedBFT Primary-Backup Consensus (arXiv:2611.24833)"
+version: "1.0.0"
+date-released: "2026-12-26"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/dispersedbftcert-frontier"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "Byzantine fault tolerance"
+  - "DispersedBFT"
+  - "information dispersal"
+  - "Reed-Solomon codes"
+  - "primary-backup consensus"
+  - "view-change recovery"
+  - "Lean 4"
+  - "formal verification"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) formal verification and
+  stdlib-only Python exact-rational / outward-interval reference engine for Nancy Kansal,
+  Celine Sana, and Jelle Hellings (McMaster University, arXiv:2611.24833), "DispersedBFT:
+  Bottleneck-Free Primary-Backup Consensus using Dispersed Replication" (2026-11-18).
+  Consumes verbatim vendored ConstellationCore v1.8.0 (DOI 10.5281/zenodo.25642332; 8/13
+  pillars: Consensus, Protocol, RatQ, LinAlg, CertComb, WireJson, PairwiseWitness, BugCert;
+  53 canon refs, 0 duplicates, PIN_VERIFIED) to certify all five pillars (P1-P5): P1 optimal
+  (n-1 : n-f-1) IDA ceiling dispersal bound (<= (3/2) * ||mu|| iff n > 3f), primary egress
+  reduction vs PBFT (Example 1), Remark 1 round-robin Reed-Solomon parity rotation bijection,
+  and outward interval gate (W5, W8); P2 Byzantine quorum intersection (>= n - 3f >= 1),
+  Theorem 2 (DBFT-ds & DBFT-mp proposal consistency), Theorem 3 (thm:nc_good), and Theorem 4
+  (thm:commit_inv) (W1-W2); P3 Example 2 dark-replica partition and Theorem 5 (thm:outofdark)
+  f + 1 CheckPoint recovery (W3-W4); P4 Protocol.TransSys failure amplification/sync,
+  Definition 2 state summaries, Requirements 1-4, Corollaries 1-2, and inductive Theorem 7
+  preserving Invariant 6 across arbitrary views (W6-W7); and P5 Theorems 8-9 consensus safety,
+  Anti-Goodhart Dual-TCB dominance, W1-W8 PairwiseWitness separation, and 8/8 BugCert disproofs
+  (B01-B08). Proves 125 audited project-owned public theorems (76 zero-axiom [], 49 [propext],
+  0 Classical.choice, 0 Quot.sound), 48 anonymous Challenge.lean examples with 48 #guard_msgs
+  axiom pins (18 [], 30 [propext]), 8/8 lowercase failing negative controls (lean/neg/),
+  128/128 balanced golden vectors verified bit-for-bit against python/dispersedbft_engine.py
+  (r = 1.0, 0.0 drift), 4/4 red-team classes (RT1-RT4), strictly read-only Channel-1 Connectome
+  audit, and 1.0430% Tier-1 Dual-TCB (55 / 5,273 project LOC; 10,442 full-repo LOC excluding
+  5,169 LOC vendored canon, 0-LOC delta vs rc). Independent personal research by Jordan D.
+  Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or
+  sponsored by Nancy Kansal, Celine Sana, Jelle Hellings, McMaster University, Google LLC,
+  Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.

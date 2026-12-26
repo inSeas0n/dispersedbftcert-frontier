@@ -1,0 +1,45 @@
+{
+  "schema_version": "dispersedbftcert.redteam_receipt.v1",
+  "paper_arxiv": "2611.24833",
+  "status": "PASS",
+  "total_classes": 4,
+  "passed_classes": 4,
+  "classes": [
+    {
+      "class": "RT1_split_brain_and_dispersal",
+      "status": "PASS",
+      "n3f_split_brain_witnesses": 14,
+      "resilient_quorum_trials": 1400,
+      "resilient_overlap_ok": 1400,
+      "ida_scale_bound_ok": 8,
+      "rotation_uniform_ok": 8,
+      "merkle_tamper_rejected": 57,
+      "merkle_checks": 57
+    },
+    {
+      "class": "RT2_dark_replica_and_checkpoint",
+      "status": "PASS",
+      "dark_trials": 420,
+      "dark_confirm_ok": 420,
+      "cp_honest_witness_ok": 420,
+      "byz_f_forgery_blocked": 14
+    },
+    {
+      "class": "RT3_view_change_and_rollback",
+      "status": "PASS",
+      "trajectories": 500,
+      "clean_inv6_preserved": 500,
+      "b06_uncorroborated_rejected": 500,
+      "b07_stale_view_overwrite_caught": 500
+    },
+    {
+      "class": "RT4_bugcerts_and_ieee754_mirage",
+      "status": "PASS",
+      "bug_slots_separated": 8,
+      "bug_slots_total": 8,
+      "float64_mirage_triggered": true,
+      "outward_gate_verdict": "UNRESOLVED_NUMERICAL",
+      "mirage_caught": true
+    }
+  ]
+}

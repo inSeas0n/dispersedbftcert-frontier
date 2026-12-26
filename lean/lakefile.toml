@@ -1,0 +1,32 @@
+name = "DispersedBftCert"
+version = "1.0.0"
+defaultTargets = ["DispersedBftCert", "Challenge", "VerifyAxioms", "emit_golden_vectors"]
+
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+
+[[lean_lib]]
+name = "Vendor"
+roots = ["Vendor.ConstellationCoreSingle"]
+globs = ["Vendor.ConstellationCoreSingle"]
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "DispersedBftCert"
+roots = ["DispersedBftCert"]
+globs = ["DispersedBftCert", "DispersedBftCert.Spec.+", "DispersedBftCert.Proofs.+", "DispersedBftCert.BugInjection.+", "DispersedBftCert.+"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "VerifyAxioms"
+roots = ["VerifyAxioms"]
+leanOptions = { autoImplicit = false }
+
+[[lean_exe]]
+name = "emit_golden_vectors"
+root = "EmitGoldenVectors"
+leanOptions = { autoImplicit = false }
